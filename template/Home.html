@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);">
+
+    {% include "./components/Header.html" %}
+
+   
+    {% if messages %}
+        {% for message in messages %}
+            {% if forloop.last %}
+            <div class="container mt-3">
+                <div class="text-center alert alert-success alert-dismissible fade show shadow">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    
+    <div class="container text-center text-white mt-4">
+        <h2 style="font-weight:700;letter-spacing:1px;"> Now Showing Movies</h2>
+        <p style="opacity:.8;">Book your favourite movies in seconds</p>
+    </div>
+
+  
+    <main class="container my-4">
+        <div class="row g-4">
+
+        {% for movieData in movieData %}
+
+            <div class="col-lg-3 col-md-6">
+
+                
+                <div class="card border-0 text-white h-100"
+                     style="background:#111;
+                            border-radius:16px;
+                            overflow:hidden;
+                            box-shadow:0 10px 30px rgba(0,0,0,0.6);
+                            transition:.4s;"
+                     onmouseover="this.style.transform='translateY(-8px) scale(1.02)'"
+                     onmouseout="this.style.transform='none'">
+
+                    
+                    <div style="height:290px;overflow:hidden;">
+                        <img src="{{ movieData.banner.url }}"
+                             class="w-100"
+                             style="height:100%;object-fit:cover;">
+                    </div>
+
+                    
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">{{ movieData.title }}</h5>
+
+                        <p style="font-size:14px;opacity:.85;">
+                            {{ movieData.description|slice:"0:90" }}...
+                        </p>
+
+                        
+                        <span class="badge mb-3"
+                              style="background:#ffc107;color:black;font-size:14px;">
+                            ₹ {{ movieData.price }}
+                        </span>
+
+                    
+                        <a href="buy/{{movieData.id}}"
+                           class="btn w-100 fw-bold"
+                           style="background:#ffc107;
+                                  color:black;
+                                  border-radius:30px;
+                                  padding:9px;
+                                  box-shadow:0 6px 20px rgba(0,0,0,0.5);
+                                  transition:.3s;">
+                            Buy Now...
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        </div>
+    </main>
+
+    {% include "./components/Footer.html" %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

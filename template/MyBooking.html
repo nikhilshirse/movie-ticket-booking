@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mybooking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100"
+      style="background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);">
+
+{% include "./components/Header.html" %}
+
+<div class="container my-4 flex-grow-1">
+
+    <div class="text-center text-white mb-4">
+        <h1 class="fw-bold">My Bookings</h1>
+        <p class="text-light">Your booked movies & orders</p>
+    </div>
+
+    <main class="row g-4  my-5 justify-content-center">  
+
+        {% for movieData in orderData %}        
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+
+            <div class="card border-0 shadow-lg text-center h-100 rounded-4 overflow-hidden"
+                 style="background:linear-gradient(145deg,#ffffff,#f3f3f3);">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold text-dark mb-3">
+                        {{ movieData.movie_name }}
+                    </h4>
+
+                    <div class="mb-3">
+                        <span class="badge bg-success fs-6 px-3 py-2 shadow-sm">
+                            ₹ {{ movieData.amount }} /-
+                        </span>
+                    </div>
+
+                    <a class="btn btn-success w-100 fw-bold rounded-pill shadow-sm"
+                       href="{% url 'singlePage' %}">
+                        View Details
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </main>
+</div>
+
+<div class="mt-auto">
+    {% include "./components/Footer.html" %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

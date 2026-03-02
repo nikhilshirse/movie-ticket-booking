@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>offers</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background:#0f2027; color:white;">
+
+  {% include "./components/Header.html" %}
+
+<div class="container py-5">
+
+    <div class="text-center text-white p-5 mb-5 rounded-4 shadow-lg"
+         style="background: linear-gradient(135deg,#ff512f,#dd2476);">
+        <h1 class="fw-bold"> Cinema Special Offers</h1>
+        <p class="mb-0">Enjoy Movies • Save Money • Eat More </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-lg h-100 text-center p-4 rounded-4">
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle text-white"
+                     style="width:200px;height:100px;background:linear-gradient(45deg,#ff512f,#f09819);font-size:35px;">
+                      <h4 class="fw-bold">Food Spending Offer</h4>
+                </div>
+                <p class="text-muted">
+                    Agar aap theatre mein movie dekhte waqt  
+                    <b>₹300 se jyada</b> khane peene par kharch karte ho  
+                    to food items par
+                </p>
+
+                <h2 class="text-success fw-bold">5% Discount</h2>
+                <span class="badge bg-warning text-dark mt-2">Popular</span>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-lg h-100 text-center p-4 rounded-4">
+
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle text-white"
+                     style="width:200px;height:100px;background:linear-gradient(45deg,#36d1dc,#5b86e5);font-size:35px;">
+                      <h4 class="fw-bold">Friends & Family Offer</h4>
+                </div>
+
+                <p class="text-muted">
+                    Agar aap friends ya family ke sath movie dekhne aate ho  
+                    to aapko ek special coupon milega jisse
+                </p>
+
+                <h2 class="text-primary fw-bold">3% Extra Off</h2>
+
+                <span class="badge bg-info text-dark mt-2">New Offer</span>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-lg h-100 text-center p-4 rounded-4">
+                  <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle text-white"
+                      style="width:200px;height:100px;background:linear-gradient(45deg,#11998e,#38ef7d);font-size:35px;">
+                      <h4 class="fw-bold">Monthly Visitor Offer</h4>
+                  </div>
+                <p class="text-muted">
+                    Agar aap mahine mein <b>3 baar</b> theatre aate ho  
+                    to teesri baar:
+                </p>
+
+                <div class="fw-bold text-success fs-5">
+                     Ticket par 10% Discount <br>
+                     Food par 5% Discount
+                </div>
+
+                <span class="badge bg-success mt-2">Best Deal</span>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+   {% include "./components/Footer.html" %}
+
+</body>
+</html>

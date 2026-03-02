@@ -1,0 +1,129 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-dark py-2"
+     style="background: linear-gradient(135deg,#141e30,#243b55); box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+        <img src="{% static 'logo/movie-logo.png' %}" 
+             alt="logo" height="50" width="60" class="me-2"
+             style="filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.4));">
+        <span style="letter-spacing:1px;font-size:20px;">MovieBook</span>
+    </a>
+
+    
+    <button class="navbar-toggler border-0" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+   
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      
+      <ul class="navbar-nav mx-auto text-center">
+
+        <li class="nav-item fw-bold">
+          <a class="nav-link text-white px-3"
+             style="transition:.3s;"
+             onmouseover="this.style.color='#ffc107'"
+             onmouseout="this.style.color='white'"
+             href="{% url 'home' %}">Home</a>
+        </li>
+
+
+        <li class="nav-item fw-bold">
+          <a class="nav-link text-white px-3"
+             style="transition:.3s;"
+             onmouseover="this.style.color='#ffc107'"
+             onmouseout="this.style.color='white'"
+             href="{% url 'offers' %}">Offers</a>
+        </li>
+
+        <li class="nav-item fw-bold">
+          <a class="nav-link text-white px-3"
+             style="transition:.3s;"
+             onmouseover="this.style.color='#ffc107'"
+             onmouseout="this.style.color='white'"
+             href="{% url 'my_booking' %}">
+             Booking
+            </a>
+        </li>
+
+        <li class="nav-item fw-bold">
+          <a class="nav-link text-white px-3"
+             style="transition:.3s;"
+             onmouseover="this.style.color='#ffc107'"
+             onmouseout="this.style.color='white'"
+             href="{% url 'about' %}">
+             About
+             </a>
+        </li>
+
+        <li class="nav-item fw-bold">
+          <a class="nav-link text-white px-3"
+             style="transition:.3s;"
+             onmouseover="this.style.color='#ffc107'"
+             onmouseout="this.style.color='white'"
+             href="{% url 'contact' %}">Contact</a>
+        </li>
+
+      </ul>
+
+      
+      <input type="text" name="search" id="search"
+             placeholder="Search movies..."
+             class="form-control mx-4"
+             style="border-radius:30px;padding:8px 15px;border:none;
+                    width:260px;
+                    box-shadow:0 0 12px rgba(0,0,0,0.15);">
+
+      {% if userData or adminData %}
+
+        
+        <div class="dropdown mx-2">
+          <a class="btn dropdown-toggle"
+             href="#"
+             data-bs-toggle="dropdown"
+             style="background:#ffc107;border:none;
+                    font-weight:600;border-radius:30px;padding:8px 18px;">
+            {{ userData.name }} {{ adminData.name }}
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+            <li><a class="dropdown-item" href="editProfile">Edit Profile</a></li>
+            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+        </div>
+
+      
+             {% if userData %}
+               <img src="{{ userData.photo.url }}" height="48"
+                    class="rounded-circle ms-2"
+                    style="width:48px;object-fit:cover;border:2px solid white;">
+              {% elif adminData %}
+                  <img src="{{ adminData.photo.url }}" height="48"
+                       class="rounded-circle ms-2"
+                       style="width:48px;object-fit:cover;border:2px solid white;">
+              {% endif %}
+
+    
+      {% else %}
+
+       
+        <a class="btn btn-outline-light fw-bold px-3 me-2"
+           style="border-radius:30px;"
+           
+           href="reg">Registration</a>
+
+        
+        <a class="btn fw-bold px-3"
+           style="background:#ffc107;border-radius:30px;"
+           href="login">Login</a>
+
+      {% endif %}
+
+    </div>
+  </div>
+</nav>
